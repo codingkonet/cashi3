@@ -128,7 +128,7 @@ export default function Dashboard() {
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
             <Sparkles className="w-10 h-10 text-primary" />
           </div>
-          <h2 className="font-display text-2xl font-bold mb-2">Welcome to CashioLOUD!</h2>
+          <h2 className="font-display text-2xl font-bold mb-2">Welcome to CashioCLICK!</h2>
           <p className="text-muted-foreground max-w-md mb-8">
             Start by adding your first transaction or load demo data to explore the features.
           </p>
