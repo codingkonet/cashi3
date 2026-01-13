@@ -23,19 +23,20 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
-const navItems = [
+const getNavItems = (email?: string) => [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
   { href: '/categories', label: 'Categories', icon: Tags },
   { href: '/import-export', label: 'Import/Export', icon: FileUp },
   { href: '/settings', label: 'Settings', icon: Settings },
-  { href: '/admin', label: 'Admin', icon: ShieldCheck },
+  ...(email === 'ouagrani.me@gmail.com' ? [{ href: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user, logout } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navItems = getNavItems(user?.email);
 
   return (
     <div className="min-h-screen bg-background">

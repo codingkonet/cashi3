@@ -21,6 +21,12 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
   if (!user) {
     return <Redirect to="/login" />;
   }
+
+  // Restrict admin route to specific email
+  const location = window.location.pathname;
+  if (location === '/admin' && user.email !== 'ouagrani.me@gmail.com') {
+    return <Redirect to="/dashboard" />;
+  }
   
   return <Component />;
 }
