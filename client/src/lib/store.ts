@@ -7,7 +7,7 @@ const MOCK_EXCHANGE_RATES: ExchangeRates = {
   rates: {
     USD: 1, EUR: 0.92, GBP: 0.79, JPY: 149.50, CAD: 1.36,
     AUD: 1.53, CHF: 0.88, CNY: 7.24, INR: 83.12, MXN: 17.15,
-    BRL: 4.97, KRW: 1320.50
+    BRL: 4.97, KRW: 1320.50, MAD: 10.10
   },
   lastUpdated: new Date().toISOString()
 };

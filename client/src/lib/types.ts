@@ -45,6 +45,7 @@ export const CURRENCIES = [
   { code: 'MXN', symbol: '$', name: 'Mexican Peso' },
   { code: 'BRL', symbol: 'R$', name: 'Brazilian Real' },
   { code: 'KRW', symbol: '₩', name: 'South Korean Won' },
+  { code: 'MAD', symbol: 'DH', name: 'Moroccan Dirham' },
 ];
 
 export const CATEGORY_ICONS = [

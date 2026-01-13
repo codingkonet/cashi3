@@ -13,19 +13,12 @@ import Transactions from "@/pages/Transactions";
 import Categories from "@/pages/Categories";
 import ImportExport from "@/pages/ImportExport";
 import Settings from "@/pages/Settings";
-import AdminDashboard from "@/pages/AdminDashboard";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user } = useApp();
   
   if (!user) {
     return <Redirect to="/login" />;
-  }
-
-  // Restrict admin route to specific email
-  const location = window.location.pathname;
-  if (location === '/admin' && user.email !== 'ouagrani.me@gmail.com') {
-    return <Redirect to="/dashboard" />;
   }
   
   return <Component />;
@@ -55,7 +48,6 @@ function Router() {
       <Route path="/categories" component={() => <ProtectedRoute component={Categories} />} />
       <Route path="/import-export" component={() => <ProtectedRoute component={ImportExport} />} />
       <Route path="/settings" component={() => <ProtectedRoute component={Settings} />} />
-      <Route path="/admin" component={() => <ProtectedRoute component={AdminDashboard} />} />
       <Route component={NotFound} />
     </Switch>
   );
