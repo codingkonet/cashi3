@@ -6,6 +6,7 @@ export interface User {
   locale: string;
   plan: 'free' | 'premium';
   adsEnabled?: boolean;
+  adCode?: string;
 }
 
 export interface Category {

@@ -45,6 +45,7 @@ export default function Settings() {
   const [email, setEmail] = useState(user?.email || '');
   const [baseCurrency, setBaseCurrency] = useState(user?.baseCurrency || 'USD');
   const [locale, setLocale] = useState(user?.locale || 'en-US');
+  const [adCode, setAdCode] = useState(user?.adCode || '');
   const [showResetDialog, setShowResetDialog] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -117,6 +118,31 @@ export default function Settings() {
                   }}
                 >
                   {user?.adsEnabled !== false ? 'Hide Ads' : 'Show Ads'}
+                </Button>
+              </div>
+
+              <div className="mt-6 space-y-4">
+                <div className="space-y-2">
+                  <Label>Global Ad Snippet (HTML/Script)</Label>
+                  <textarea
+                    className="flex min-h-[100px] w-full rounded-md border border-input bg-card px-3 py-2 text-sm font-mono ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Paste your ad code here..."
+                    value={adCode}
+                    onChange={(e) => setAdCode(e.target.value)}
+                  />
+                  <p className="text-[10px] text-muted-foreground">
+                    This code will be rendered for all free plan users.
+                  </p>
+                </div>
+                <Button 
+                  size="sm" 
+                  className="w-full"
+                  onClick={() => {
+                    updateUser({ adCode });
+                    toast({ title: 'Ad code saved successfully' });
+                  }}
+                >
+                  Save Ad Code
                 </Button>
               </div>
             </CardContent>
