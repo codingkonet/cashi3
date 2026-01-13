@@ -360,6 +360,25 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+
+        {user?.plan !== 'premium' && (
+          <Card className="bg-muted/30 border-dashed border-2">
+            <CardContent className="flex flex-col items-center justify-center py-10 text-center">
+              <div className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-4">Advertisement</div>
+              <div className="w-full max-w-lg aspect-[16/5] bg-muted rounded-lg flex items-center justify-center border border-border">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Your Ad Here</p>
+                  <Button variant="outline" size="sm" asChild>
+                    <a href="mailto:hello@ouaglabs.com?subject=Advertising Inquiry">Advertise with CashioCLICK</a>
+                  </Button>
+                </div>
+              </div>
+              <Link href="/settings" className="mt-4 text-xs text-primary hover:underline">
+                Remove ads with Premium
+              </Link>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </AppLayout>
   );

@@ -392,6 +392,20 @@ export default function Transactions() {
             )}
           </CardHeader>
           <CardContent>
+            {user?.plan !== 'premium' && (
+              <div className="mb-6 p-4 rounded-xl border border-border bg-muted/20 flex flex-col items-center justify-center text-center">
+                <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mb-2">Sponsored</span>
+                <div className="flex items-center gap-4">
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium">Ready to go Premium?</p>
+                    <p className="text-xs text-muted-foreground">Remove all ads and get AI insights</p>
+                  </div>
+                  <Button size="sm" variant="outline" asChild>
+                    <a href="mailto:hello@ouaglabs.com?subject=Upgrade to Premium">Upgrade Now</a>
+                  </Button>
+                </div>
+              </div>
+            )}
             {filteredTransactions.length === 0 ? (
               <div className="text-center py-12">
                 <div className="text-muted-foreground">
