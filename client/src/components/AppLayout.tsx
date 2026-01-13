@@ -18,7 +18,8 @@ import {
   LogOut,
   Menu,
   X,
-  Wallet
+  Wallet,
+  Sparkles
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -83,6 +84,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <DropdownMenuContent align="end" className="w-48">
                   <div className="px-2 py-1.5 text-sm text-muted-foreground">{user?.email}</div>
                   <DropdownMenuSeparator />
+                  {user?.plan !== 'premium' && (
+                    <DropdownMenuItem asChild>
+                      <Link href="/settings" className="cursor-pointer text-primary font-medium">
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        Upgrade to Premium
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem asChild>
                     <Link href="/settings" className="cursor-pointer">
                       <Settings className="w-4 h-4 mr-2" />

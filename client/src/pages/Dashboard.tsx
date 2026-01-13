@@ -152,7 +152,17 @@ export default function Dashboard() {
     <AppLayout>
       <div className="space-y-8">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight">Dashboard</h1>
+          <div className="flex items-center justify-between">
+            <h1 className="font-display text-3xl font-bold tracking-tight">Dashboard</h1>
+            {user?.plan !== 'premium' && (
+              <Link href="/settings">
+                <Button variant="outline" className="gap-2 border-primary/50 text-primary hover:bg-primary/5">
+                  <Sparkles className="w-4 h-4" />
+                  Upgrade to Premium
+                </Button>
+              </Link>
+            )}
+          </div>
           <p className="text-muted-foreground mt-1">
             Overview for {format(selectedMonth, 'MMMM yyyy')}
           </p>
