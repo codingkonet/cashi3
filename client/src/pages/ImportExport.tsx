@@ -127,7 +127,7 @@ export default function ImportExport() {
     const doc = new jsPDF();
 
     doc.setFontSize(20);
-    doc.text('CashioCLOUD Report', 14, 22);
+    doc.text('CashioCLICK Report', 14, 22);
     
     doc.setFontSize(10);
     doc.setTextColor(100);

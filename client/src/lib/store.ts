@@ -84,10 +84,10 @@ const generateDemoTransactions = (): Transaction[] => {
 };
 
 const STORAGE_KEYS = {
-  user: 'cashiocloud_user',
-  categories: 'cashiocloud_categories',
-  transactions: 'cashiocloud_transactions',
-  rates: 'cashiocloud_rates',
+  user: 'cashioclick_user',
+  categories: 'cashioclick_categories',
+  transactions: 'cashioclick_transactions',
+  rates: 'cashioclick_rates',
 };
 
 export function useAppStore() {

@@ -18,7 +18,8 @@ import {
   LogOut,
   Menu,
   X,
-  Wallet
+  Wallet,
+  ShieldCheck
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -28,6 +29,7 @@ const navItems = [
   { href: '/categories', label: 'Categories', icon: Tags },
   { href: '/import-export', label: 'Import/Export', icon: FileUp },
   { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/admin', label: 'Admin', icon: ShieldCheck },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -45,7 +47,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
                   <Wallet className="w-5 h-5 text-primary-foreground" />
                 </div>
-                <span className="font-display text-xl font-bold tracking-tight">CashioCLOUD</span>
+                <span className="font-display text-xl font-bold tracking-tight">CashioCLICK</span>
               </Link>
               
               <nav className="hidden md:flex items-center gap-1">
