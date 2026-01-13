@@ -233,11 +233,11 @@ export default function Landing() {
                 </li>
               </ul>
               
-              <Link href="/register">
+              <a href="mailto:hello@ouaglabs.com?subject=Upgrade to Premium">
                 <Button className="w-full shadow-lg" size="lg" data-testid="pricing-premium-cta">
-                  Upgrade to Premium
+                  Contact Us to Upgrade
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>

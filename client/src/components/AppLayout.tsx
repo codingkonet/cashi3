@@ -86,10 +86,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   <DropdownMenuSeparator />
                   {user?.plan !== 'premium' && (
                     <DropdownMenuItem asChild>
-                      <Link href="/settings" className="cursor-pointer text-primary font-medium">
+                      <a href="mailto:hello@ouaglabs.com?subject=Upgrade to Premium" className="flex items-center px-2 py-1.5 cursor-pointer text-primary font-medium hover:bg-muted/50 w-full">
                         <Sparkles className="w-4 h-4 mr-2" />
                         Upgrade to Premium
-                      </Link>
+                      </a>
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem asChild>

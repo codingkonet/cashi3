@@ -155,12 +155,12 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <h1 className="font-display text-3xl font-bold tracking-tight">Dashboard</h1>
             {user?.plan !== 'premium' && (
-              <Link href="/settings">
+              <a href="mailto:hello@ouaglabs.com?subject=Upgrade to Premium">
                 <Button variant="outline" className="gap-2 border-primary/50 text-primary hover:bg-primary/5">
                   <Sparkles className="w-4 h-4" />
-                  Upgrade to Premium
+                  Contact Us to Upgrade
                 </Button>
-              </Link>
+              </a>
             )}
           </div>
           <p className="text-muted-foreground mt-1">

@@ -221,8 +221,10 @@ export default function Settings() {
                 </div>
               </div>
               {user?.plan !== 'premium' && (
-                <Button size="sm" onClick={() => { updateUser({ plan: 'premium' }); toast({ title: 'Welcome to Premium!', description: 'Your plan has been upgraded.' }); }} data-testid="button-upgrade">
-                  Upgrade
+                <Button size="sm" asChild data-testid="button-upgrade">
+                  <a href="mailto:hello@ouaglabs.com?subject=Upgrade to Premium">
+                    Contact Us to Upgrade
+                  </a>
                 </Button>
               )}
             </div>
