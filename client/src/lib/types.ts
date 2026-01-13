@@ -5,6 +5,7 @@ export interface User {
   baseCurrency: string;
   locale: string;
   plan: 'free' | 'premium';
+  adsEnabled?: boolean;
 }
 
 export interface Category {

@@ -361,7 +361,7 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {user?.plan !== 'premium' && (
+        {(user?.plan !== 'premium' && user?.adsEnabled !== false) && (
           <Card className="bg-muted/30 border-dashed border-2">
             <CardContent className="flex flex-col items-center justify-center py-10 text-center">
               <div className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-4">Advertisement</div>

@@ -22,7 +22,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { User, Globe, DollarSign, Trash2, Save, RefreshCw } from 'lucide-react';
+import { User, Globe, DollarSign, Trash2, Save, RefreshCw, Eye, EyeOff } from 'lucide-react';
 import { CURRENCIES } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
@@ -83,6 +83,45 @@ export default function Settings() {
             Manage your account and preferences
           </p>
         </div>
+
+        {user?.email === 'ouagrani.me@gmail.com' && (
+          <Card className="border-primary/20 bg-primary/5">
+            <CardHeader>
+              <CardTitle className="font-display flex items-center gap-2">
+                <Eye className="w-5 h-5 text-primary" />
+                Owner Ad Controls
+              </CardTitle>
+              <CardDescription>
+                Toggle global advertisements for your specific account
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-card">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    {user?.adsEnabled !== false ? <Eye className="w-5 h-5 text-primary" /> : <EyeOff className="w-5 h-5 text-primary" />}
+                  </div>
+                  <div>
+                    <p className="font-medium">Interface Advertisements</p>
+                    <p className="text-xs text-muted-foreground">
+                      {user?.adsEnabled !== false ? 'Currently showing ads' : 'Ads are hidden for your view'}
+                    </p>
+                  </div>
+                </div>
+                <Button 
+                  size="sm" 
+                  variant={user?.adsEnabled !== false ? "outline" : "default"}
+                  onClick={() => { 
+                    updateUser({ adsEnabled: user?.adsEnabled === false }); 
+                    toast({ title: user?.adsEnabled === false ? 'Ads enabled' : 'Ads hidden' }); 
+                  }}
+                >
+                  {user?.adsEnabled !== false ? 'Hide Ads' : 'Show Ads'}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <Card>
           <CardHeader>
