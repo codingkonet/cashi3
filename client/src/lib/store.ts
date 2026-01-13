@@ -130,7 +130,8 @@ export function useAppStore() {
       email,
       name: email.split('@')[0],
       baseCurrency: 'USD',
-      locale: 'en-US'
+      locale: 'en-US',
+      plan: 'free'
     };
     setUser(newUser);
     return true;
@@ -142,7 +143,8 @@ export function useAppStore() {
       email,
       name,
       baseCurrency: 'USD',
-      locale: 'en-US'
+      locale: 'en-US',
+      plan: 'free'
     };
     setUser(newUser);
     return true;

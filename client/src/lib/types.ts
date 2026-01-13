@@ -4,6 +4,7 @@ export interface User {
   name: string;
   baseCurrency: string;
   locale: string;
+  plan: 'free' | 'premium';
 }
 
 export interface Category {

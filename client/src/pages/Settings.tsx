@@ -202,6 +202,35 @@ export default function Settings() {
 
         <Card>
           <CardHeader>
+            <CardTitle className="font-display">Plan & Billing</CardTitle>
+            <CardDescription>
+              Manage your subscription and features
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-muted/30">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <RefreshCw className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="font-medium capitalize">{user?.plan || 'free'} Plan</p>
+                  <p className="text-xs text-muted-foreground">
+                    {user?.plan === 'premium' ? 'Unlimited access to all features' : 'Basic features limited'}
+                  </p>
+                </div>
+              </div>
+              {user?.plan !== 'premium' && (
+                <Button size="sm" onClick={() => { updateUser({ plan: 'premium' }); toast({ title: 'Welcome to Premium!', description: 'Your plan has been upgraded.' }); }} data-testid="button-upgrade">
+                  Upgrade
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
             <CardTitle className="font-display">Data Management</CardTitle>
             <CardDescription>
               Load sample data or reset your account

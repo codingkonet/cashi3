@@ -173,20 +173,46 @@ export default function Landing() {
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl sm:text-4xl font-bold">Simple Pricing</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Free forever. No credit card required.
+              Choose the plan that fits your needs.
             </p>
           </div>
           
-          <div className="max-w-md mx-auto">
-            <div className="rounded-2xl bg-card border-2 border-primary p-8 relative">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="rounded-2xl bg-card border border-border p-8 relative">
+              <div className="text-center mb-8">
+                <h3 className="font-display text-2xl font-bold">Free</h3>
+                <div className="font-display text-5xl font-bold mt-4">$0</div>
+                <div className="text-muted-foreground mt-2">per month</div>
+              </div>
+              
+              <ul className="space-y-3 mb-8">
+                {pricingFeatures.slice(0, 5).map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
+                      <Check className="w-3 h-3 text-primary" />
+                    </div>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <Link href="/register">
+                <Button className="w-full" variant="outline" data-testid="pricing-free-cta">
+                  Get Started Free
+                </Button>
+              </Link>
+            </div>
+
+            <div className="rounded-2xl bg-card border-2 border-primary p-8 relative shadow-xl">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                 <span className="bg-primary text-primary-foreground text-sm font-medium px-4 py-1 rounded-full">
-                  Free Forever
+                  Most Popular
                 </span>
               </div>
               
               <div className="text-center mb-8">
-                <div className="font-display text-5xl font-bold">$0</div>
+                <h3 className="font-display text-2xl font-bold">Premium</h3>
+                <div className="font-display text-5xl font-bold mt-4">$9</div>
                 <div className="text-muted-foreground mt-2">per month</div>
               </div>
               
@@ -199,11 +225,17 @@ export default function Landing() {
                     <span>{feature}</span>
                   </li>
                 ))}
+                <li className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-primary" />
+                  </div>
+                  <span className="font-medium text-primary">Advanced AI Insights</span>
+                </li>
               </ul>
               
               <Link href="/register">
-                <Button className="w-full" size="lg" data-testid="pricing-cta">
-                  Get Started Free
+                <Button className="w-full shadow-lg" size="lg" data-testid="pricing-premium-cta">
+                  Upgrade to Premium
                 </Button>
               </Link>
             </div>
