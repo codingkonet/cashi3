@@ -39,7 +39,7 @@ const LOCALES = [
 ];
 
 export default function Settings() {
-  const { user, updateUser, exchangeRates, loadDemoData } = useApp();
+  const { user, updateUser, exchangeRates, loadDemoData, users, toggleUserPlan } = useApp();
   const { toast } = useToast();
   
   const [name, setName] = useState(user?.name || '');
@@ -50,23 +50,9 @@ export default function Settings() {
   const [showResetDialog, setShowResetDialog] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  // Mock users for the management panel
-  const [managedUsers, setManagedUsers] = useState([
-    { id: '1', name: 'John Doe', email: 'john@example.com', plan: 'free', joinDate: '2023-10-15' },
-    { id: '2', name: 'Sarah Smith', email: 'sarah@design.com', plan: 'premium', joinDate: '2023-11-02' },
-    { id: '3', name: 'Alex River', email: 'alex@tech.io', plan: 'free', joinDate: '2023-12-20' },
-    { id: '4', name: 'Owner User', email: 'ouagrani.me@gmail.com', plan: 'premium', joinDate: '2023-01-01' },
-  ]);
-
-  const toggleUserPlan = (userId: string) => {
-    setManagedUsers(prev => prev.map(u => {
-      if (u.id === userId) {
-        const newPlan = u.plan === 'free' ? 'premium' : 'free';
-        toast({ title: `Plan updated for ${u.name}`, description: `Now on ${newPlan} plan` });
-        return { ...u, plan: newPlan as 'free' | 'premium' };
-      }
-      return u;
-    }));
+  const handleTogglePlan = (userId: string, userName: string) => {
+    toggleUserPlan(userId);
+    toast({ title: "Plan Updated", description: `${userName} has been updated.` });
   };
 
   const handleSaveProfile = async () => {
@@ -176,14 +162,14 @@ export default function Settings() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {managedUsers.map((u) => (
+                  {(users || []).map((u) => (
                     <div key={u.id} className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold">
-                          {u.name.charAt(0)}
+                        <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold uppercase">
+                          {(u.name || u.email || '?').charAt(0)}
                         </div>
                         <div className="overflow-hidden">
-                          <p className="text-xs font-medium truncate">{u.name}</p>
+                          <p className="text-xs font-medium truncate">{u.name || 'Anonymous'}</p>
                           <div className="flex items-center gap-2">
                             <Badge variant={u.plan === 'premium' ? "default" : "outline"} className="text-[10px] h-4 px-1">
                               {u.plan}
@@ -196,17 +182,20 @@ export default function Settings() {
                         size="icon" 
                         variant="ghost" 
                         className="h-8 w-8 text-primary"
-                        onClick={() => toggleUserPlan(u.id)}
+                        onClick={() => handleTogglePlan(u.id, u.name || u.email)}
                       >
                         <RefreshCw className="w-3 h-3" />
                       </Button>
                     </div>
                   ))}
+                  {(!users || users.length === 0) && (
+                    <p className="text-xs text-center text-muted-foreground py-4">No registered users found.</p>
+                  )}
                 </div>
                 <div className="mt-4 pt-4 border-t border-border/50">
                   <div className="flex justify-between items-center text-[10px] text-muted-foreground">
-                    <span>Total Users: {managedUsers.length}</span>
-                    <span>Premium: {managedUsers.filter(u => u.plan === 'premium').length}</span>
+                    <span>Total Users: {users?.length || 0}</span>
+                    <span>Premium: {users?.filter(u => u.plan === 'premium').length || 0}</span>
                   </div>
                 </div>
               </CardContent>

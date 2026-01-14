@@ -95,6 +95,29 @@ export function useAppStore() {
     const stored = localStorage.getItem(STORAGE_KEYS.user);
     return stored ? JSON.parse(stored) : null;
   });
+
+  const [users, setUsers] = useState<User[]>(() => {
+    const stored = localStorage.getItem('cashioclick_all_users');
+    if (stored) return JSON.parse(stored);
+    return [
+      { id: '1', name: 'John Doe', email: 'john@example.com', plan: 'free', baseCurrency: 'USD', locale: 'en-US' },
+      { id: '2', name: 'Sarah Smith', email: 'sarah@design.com', plan: 'premium', baseCurrency: 'EUR', locale: 'fr-FR' },
+      { id: 'owner', name: 'Admin', email: 'ouagrani.me@gmail.com', plan: 'premium', baseCurrency: 'USD', locale: 'en-US', isOwner: true },
+    ];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('cashioclick_all_users', JSON.stringify(users));
+  }, [users]);
+
+  const toggleUserPlan = useCallback((userId: string) => {
+    setUsers(prev => prev.map(u => {
+      if (u.id === userId) {
+        return { ...u, plan: u.plan === 'free' ? 'premium' : 'free' };
+      }
+      return u;
+    }));
+  }, []);
   
   const [categories, setCategories] = useState<Category[]>(() => {
     const stored = localStorage.getItem(STORAGE_KEYS.categories);
@@ -260,7 +283,9 @@ export function useAppStore() {
     deleteCategory,
     importTransactions,
     convertAmount,
-    formatCurrency
+    formatCurrency,
+    users,
+    toggleUserPlan
   };
 }
 
