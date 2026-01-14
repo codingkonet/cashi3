@@ -7,6 +7,7 @@ export interface User {
   plan: 'free' | 'premium';
   adsEnabled?: boolean;
   adCode?: string;
+  isOwner?: boolean;
 }
 
 export interface Category {
