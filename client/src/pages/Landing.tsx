@@ -66,7 +66,7 @@ export default function Landing() {
               <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
                 <Wallet className="w-5 h-5 text-primary-foreground" />
               </div>
-              <span className="font-display text-xl font-bold tracking-tight">CashioCLICK</span>
+              <span className="font-display text-xl font-bold tracking-tight">KoinCLICK</span>
             </Link>
             
             <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export default function Landing() {
               <span className="gradient-text"> Finances</span>
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-delay-1">
-              CashioCLICK helps you track expenses, manage multiple currencies, and gain insights into your spending habits with beautiful visualizations.
+              KoinCLICK helps you track expenses, manage multiple currencies, and gain insights into your spending habits with beautiful visualizations.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
               <Link href="/register">
@@ -250,10 +250,10 @@ export default function Landing() {
               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                 <Wallet className="w-4 h-4 text-primary-foreground" />
               </div>
-              <span className="font-display font-bold">CashioCLICK</span>
+              <span className="font-display font-bold">KoinCLICK</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} CashioCLICK by A.O. All rights reserved.
+              © {new Date().getFullYear()} KoinCLICK by A.O. All rights reserved.
             </p>
           </div>
         </div>

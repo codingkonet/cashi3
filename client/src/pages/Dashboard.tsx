@@ -375,7 +375,7 @@ export default function Dashboard() {
                   <div className="space-y-2">
                     <p className="text-sm font-medium">Your Ad Here</p>
                     <Button variant="outline" size="sm" asChild>
-                      <a href="mailto:hello@ouaglabs.com?subject=Advertising Inquiry">Advertise with CashioCLICK</a>
+                      <a href="mailto:hello@ouaglabs.com?subject=Advertising Inquiry">Advertise with KoinCLICK</a>
                     </Button>
                   </div>
                 </div>
