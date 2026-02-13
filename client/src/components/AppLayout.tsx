@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { useApp } from '@/lib/context';
 import { Button } from '@/components/ui/button';
@@ -21,7 +22,6 @@ import {
   Wallet,
   Sparkles
 } from 'lucide-react';
-import { useState } from 'react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -35,9 +35,44 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user, logout } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [showInstallBtn, setShowInstallBtn] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: any) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallBtn(true);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstall = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setDeferredPrompt(null);
+      setShowInstallBtn(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
+      {showInstallBtn && (
+        <div className="bg-primary text-primary-foreground p-2 text-center text-sm flex items-center justify-center gap-4 animate-in slide-in-from-top duration-300">
+          <span className="font-medium">Install KoinCLICK for a faster experience!</span>
+          <div className="flex gap-2">
+            <Button size="sm" variant="secondary" onClick={handleInstall} className="h-7 px-3 text-xs font-bold">
+              Install App
+            </Button>
+            <button onClick={() => setShowInstallBtn(false)} className="opacity-70 hover:opacity-100 transition-opacity">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
       <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
