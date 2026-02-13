@@ -47,6 +47,7 @@ export default function Settings() {
   const [baseCurrency, setBaseCurrency] = useState(user?.baseCurrency || 'USD');
   const [locale, setLocale] = useState(user?.locale || 'en-US');
   const [adCode, setAdCode] = useState(user?.adCode || '');
+  const [openaiKey, setOpenaiKey] = useState(user?.openaiKey || '');
   const [showResetDialog, setShowResetDialog] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -91,7 +92,7 @@ export default function Settings() {
           </p>
         </div>
 
-        {user?.email === 'ouagrani.me@gmail.com' && (
+        {user?.email === 'dev@koinclick.com' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="border-primary/20 bg-primary/5">
               <CardHeader>
@@ -100,7 +101,7 @@ export default function Settings() {
                   Owner Controls
                 </CardTitle>
                 <CardDescription>
-                  Manage global advertisements
+                  Manage global settings and AI
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -131,22 +132,40 @@ export default function Settings() {
                 <div className="space-y-2">
                   <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Ad Snippet (HTML)</Label>
                   <textarea
-                    className="flex min-h-[100px] w-full rounded-md border border-input bg-card px-3 py-2 text-xs font-mono ring-offset-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                    className="flex min-h-[60px] w-full rounded-md border border-input bg-card px-3 py-2 text-xs font-mono ring-offset-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                     placeholder="Paste ad code here..."
                     value={adCode}
                     onChange={(e) => setAdCode(e.target.value)}
                   />
-                  <Button 
-                    size="sm" 
-                    className="w-full"
-                    onClick={() => {
-                      updateUser({ adCode });
-                      toast({ title: 'Ad code saved' });
-                    }}
-                  >
-                    Update Script
-                  </Button>
                 </div>
+
+                <div className="space-y-2 pt-2 border-t border-border/50">
+                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                    <Sparkles className="w-3 h-3 text-primary" />
+                    ChatGPT API Key
+                  </Label>
+                  <div className="flex gap-2">
+                    <Input
+                      type="password"
+                      className="h-8 text-xs font-mono"
+                      placeholder="sk-..."
+                      value={openaiKey}
+                      onChange={(e) => setOpenaiKey(e.target.value)}
+                    />
+                  </div>
+                  <p className="text-[10px] text-muted-foreground">Used for AI financial insights and analysis</p>
+                </div>
+
+                <Button 
+                  size="sm" 
+                  className="w-full"
+                  onClick={() => {
+                    updateUser({ adCode, openaiKey });
+                    toast({ title: 'Owner settings updated' });
+                  }}
+                >
+                  Save Owner Settings
+                </Button>
               </CardContent>
             </Card>
 

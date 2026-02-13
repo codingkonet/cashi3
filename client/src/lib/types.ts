@@ -8,6 +8,7 @@ export interface User {
   adsEnabled?: boolean;
   adCode?: string;
   isOwner?: boolean;
+  openaiKey?: string;
 }
 
 export interface Category {

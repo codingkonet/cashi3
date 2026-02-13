@@ -102,7 +102,7 @@ export function useAppStore() {
     return [
       { id: '1', name: 'John Doe', email: 'john@example.com', plan: 'free', baseCurrency: 'USD', locale: 'en-US' },
       { id: '2', name: 'Sarah Smith', email: 'sarah@design.com', plan: 'premium', baseCurrency: 'EUR', locale: 'fr-FR' },
-      { id: 'owner', name: 'Admin', email: 'ouagrani.me@gmail.com', plan: 'premium', baseCurrency: 'USD', locale: 'en-US', isOwner: true },
+      { id: 'owner', name: 'Admin', email: 'dev@koinclick.com', plan: 'premium', baseCurrency: 'USD', locale: 'en-US', isOwner: true },
     ];
   });
 
